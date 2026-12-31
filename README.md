@@ -16,9 +16,9 @@ Similarly if you have an idea or want to contribute, write something to the Gith
 
 ## Version and Integrity
 
-This is version 1.9. The file TolissCustom.lua should have the following checksums:
+This is version 2.0, which adds the A330-900. The file TolissCustom.lua should have the following checksums:
 
-   * SHA256: f9428021d0cedd6e0acbf7ab184bde812ec8fbd2639d91a423345e076cf0bd53
+   * SHA256: d08695cbeb9b487f4af28411e0368cf28aed2280a0e24d54e966cc150493d616
      
 ## Installation
 
@@ -31,24 +31,54 @@ Firstly you require:
    
 NB: This has been tested with Toliss A321 v1.8 with XP12 12.4 which includes the WX API. It will probably work, and has done in the past, with earlier versions, though no guarantees.
 
-Two options ... I think the first works, but if not try the second:
+X-KeyPad needs one file: the JSON named after the aircraft's .acf file. Place it in the main folder of the aircraft (the folder name changes with the Toliss version):
 
-1. Place the file `X-Keys_a321.json`  in your Toliss A321 directory, which should be in `X-Plane12\Aircraft\TolissA321_V1p7`  (NB: the specific name ofthe TolissA321 directory does change with versions, but the lastest iv V1p7).
-   
-2. You now have to place the 3 files `X-Keys_a321_StdDef.json`, `X-Keys_a321.json` and `X-Keys_a321_StdDef.ini`  in your Toliss A321 directory, which should be in `X-Plane12\Aircraft\TolissA321_V1p7`  (NB: the specific name ofthe TolissA321 directory does change with versions, but the lastest iv V1p7).
+| Aircraft file you load | X-KeyPad file |
+|---|---|
+| `a321.acf` | `X-Keys_a321.json` |
+| `a321_StdDef.acf` | `X-Keys_a321_StdDef.json` |
+| `A330-900.acf` | `X-Keys_A330-900.json` |
+| `A330-900_StdDef.acf` | `X-Keys_A330-900_StdDef.json` |
+
+The normal and StdDef files for an aircraft have the same contents. Only the names differ.
+
+The .ini files only hold X-KeyPad's own settings, such as window positions. You do not need to copy them.
 
 Then place the file `TolissCustom.lua` into the FlyWithLua scripts directory which should be `X-Plane 12\Resources\plugins\FlyWithLua\Scripts`
 
-NB: This might work with other Toliss aircraft like the A319, A320 and A330, maybe even the A340...I have no idea. YMMV. Good luck (see Disclaimer)
+The same `TolissCustom.lua` serves the A321 and the A330-900. It checks which aircraft is loaded.
 
 Start X-Plane 12.
 
 
 ### Other Toliss Aircraft
 
-I have no idea if this works with other Toliss aircraft, ie: the A319, A320, A330 and A340 (ceo and neo versions where applicable). If you do test it with these then I think you have to rename the XKeyPad files accordingly by the aircraft model.  Datarefs and commands might change between aircraft so some features might not work. Please reread the above to ensure that you understand completely what this has been tested on, ie: my machine only.
+I have no idea if this works with other Toliss aircraft, ie: the A319, A320 and A340 (ceo and neo versions where applicable). If you do test it with these then I think you have to rename the XKeyPad files accordingly by the aircraft model.  Datarefs and commands might change between aircraft so some features might not work. Please reread the above to ensure that you understand completely what this has been tested on, ie: my machine only.
 
 I welcome any reports about it working elsewhere :-)
+
+## A330-900
+
+The names used have been checked against the Toliss A330-900 with the built-in probe (see below).
+
+Differences from the A321 panel:
+
+   * EXT PWR is now EXT A and EXT B. EXT B takes the place of DUAL COOLING
+   * GND POWER connects or disconnects both ground power units
+   * There is one LAND button, as the A330 has one landing light switch
+   * ELEC is now EL/AC and EL/DC
+   * XPDR selects STBY, AUTO or ON. The button below it selects TCAS STBY, TA ONLY or TA/RA
+   * GATE 1+2 opens doors 1L and 2L. STAND 1+4 opens 1L and 4L. The ALL buttons open doors 1, 2 and 4 on both sides
+   * Rapid Power ON/OFF uses separate on and off commands instead of toggles.
+   * SEAT BELTS has three positions: OFF, AUTO and ON
+   * Dome selects DIM, BRT or STORM. STORM also turns the flood lights fully up. Dome CTL turns the dome lights on and off
+   * WXRadar sets power and multiscan. The GCS switch is not used, as on the A330 it is only held to OFF
+
+If a button does nothing, press A330 Probe on the additional panel, or run it from the FlyWithLua macros menu. It checks every dataref and command the helper uses and writes the result to `X-Plane 12\Resources\plugins\FlyWithLua\Scripts\A330_probe.txt` and to Log.txt. Please attach that file to any issue. From the second run on it also lists what changed since the last run, which helps to find the dataref behind a switch.
+
+### If no buttons work
+
+FlyWithLua runs all scripts in one engine, so an error in another script can stop this one too. Search Log.txt for `FlyWithLua Error`, or move the other scripts out of the Scripts directory and put them back one at a time.
 
 ## License
 
@@ -99,15 +129,12 @@ Deicing can be triggered by the deicing buttons - one does triggers the quick de
 Then we have ADIRU ALIGN and ISCS in blue and amber. ISCS brings up the Toliss TSCS dialog, and then if you are in a hurry click on ADIRU ALIGN to force alignment immediately.,
 
 ### Additional Panel
-This is contains some useful convenience things. The page is accessed by clicking on the SHIFT option at the top. Currently there are four sections:
+This is contains some useful convenience things. The page is accessed by clicking on the SHIFT option at the top. Currently there are these sections:
 
    * Cockpit lighting
    * Cabin lighting
    * Rapid Power on/off
-   * Jetways
    * Copyright message
-
-Jetways - this calls the openSAM/toggle_jwy function. However Toliss aircraft do not support OpenSAM's Jetways, so it doesn't work. I haven't removed it for various reasons. If it does start working, then it'll show different colours depending upon the state of the jeyway. If you know how to get this working with Toliss aircraft please let me know.
 
 Cockpit lighting varies between Bright, Medium and Dim for the displays, integral, overhead panel and flood lights. Further convenience buttons are provided for night flights that make the cockpit dark or dim, and also turn off the panel lighting: very useful when coming into a cold and dark cockpit or just reducing the amount of light during night flying or for take-off/landing. The button controlling the dome is clickable with the top half making it brigher and bottom darker - it does from off, via dim to bright (and back again).
 
