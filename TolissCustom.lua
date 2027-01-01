@@ -1,5 +1,8 @@
+-- SPDX-FileCopyrightText: 2025-2026 Ian Oliver
+-- SPDX-License-Identifier: GPL-3.0-or-later
+--
 -- TolissXKeyPadHelper
--- Copyright (C) 2025  Ian Oliver
+-- Copyright (C) 2025-2026  Ian Oliver
 -- Version 2.0
 
 -- This program is free software: you can redistribute it and/or modify
@@ -1125,8 +1128,8 @@ function IanReadme()
      print("==========================================================================")
      print("TolissXKeyPadHelper")
      print("Version 2.0")
-     print("(C)2025 Ian Oliver.")
-     print("This software is released until teh GNU General Public License Version 3")
+     print("(C) 2025-2026 Ian Oliver.")
+     print("This software is released under the GNU General Public License, version 3 or later")
      print("More information here: https://github.com/iolivergithub/TolissXKeyPadHelper")
      print("Ensure you have read the README file at the above location. No warrany, no guarantees etc")
      print("Issues, problems, suggestions, bug fixes etc, go here --> https://github.com/iolivergithub/TolissXKeyPadHelper/issues")

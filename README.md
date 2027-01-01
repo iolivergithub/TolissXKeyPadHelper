@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2025-2026 Ian Oliver
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+
 # TolissXKeyPadHelper
 A simple X-KeyPad layout and lua file for some common functions in the Toliss A321 to make flying a little bit easier. Please read the following 3 sections carefully:
 
@@ -18,7 +23,7 @@ Similarly if you have an idea or want to contribute, write something to the Gith
 
 This is version 2.0, which adds the A330-900. The file TolissCustom.lua should have the following checksums:
 
-   * SHA256: d08695cbeb9b487f4af28411e0368cf28aed2280a0e24d54e966cc150493d616
+   * SHA256: 6e1b9eb3b31fb89fbe58991f5558d4cb1913e47453652336ce8e4d176aab1be9
      
 ## Installation
 
@@ -82,9 +87,9 @@ FlyWithLua runs all scripts in one engine, so an error in another script can sto
 
 ## License
 
-Please read the LICENSE file. This software is released under GPLv3.
+Please read the LICENSE file. This software is released under the GNU General Public License, version 3 or later (SPDX: `GPL-3.0-or-later`).
 
-Copyright (C)2025 Ian Oliver
+Copyright (C) 2025-2026 Ian Oliver
 
 ## Instructions
 
